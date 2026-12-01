@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeet Sharma</title>
+<meta name="description" content="Jeet Sharma, PhD student at NISER Bhubaneswar working on density functional theory, altermagnetism and quantum information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal academic page: calm, precise, a physicist's own site
+   IDEA   a spin-resolved crystal drawing: up and down spins in red and blue, as in every band-structure plot
+   PICTURE a wide altermagnetic lattice, rotated octahedra carrying opposite spins
+   COLOUR white or near-black ground, ink, spin-up crimson, spin-down cobalt
+   TYPE   Sora for headings, Source Sans 3 for text
+   LAYOUT title across the top, the lattice full width beneath it; sections below as two-column bands, stacking on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171b,#e8ebf0);--mute:light-dark(#596070,#9ba3b2);--line:light-dark(#e2e5eb,#262a33);--tint:light-dark(#f4f6fa,#151920);--up:light-dark(#c8102e,#ff5d70);--dn:light-dark(#1546d6,#7097ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--dn);text-underline-offset:3px}
+a:hover{color:var(--up)}
+a:focus-visible{outline:2px solid var(--up);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.tint{background:var(--tint)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:60px}
+nav b{font-family:Sora,sans-serif;font-size:17px;margin-right:auto}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0}
+nav .links a:hover{color:var(--up)}
+.hero{padding-bottom:0}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.lede{font-size:20px;max-width:640px;margin-top:18px}
+.meta{color:var(--mute);font-size:16px}
+.meta p{margin:0 0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.p:hover{background:var(--up);border-color:var(--up);color:#fff}
+.fig{position:relative;height:clamp(260px,32vw,380px);margin-top:36px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:12px 0 0;border-top:1px solid var(--line)}
+.key{display:flex;gap:18px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sec{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px 56px}
+.sec>header p{color:var(--mute);margin-top:12px;font-size:16px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.theme{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
+.theme svg{width:100%;height:110px;display:block;margin-bottom:16px}
+.theme h3{margin-bottom:10px}
+.theme p{font-size:16px}
+.theme .tag{margin-top:auto;font-size:14px;color:var(--mute)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.pubs li:last-child{border-bottom:1px solid var(--line)}
+.yr{font-family:Sora,sans-serif;font-weight:600;font-size:18px;color:var(--mute)}
+.pubs .t{font-weight:600;font-size:18px;line-height:1.35;display:block;margin-bottom:4px}
+.pubs .a{font-size:16px}
+.pubs .a b{color:var(--ink)}
+.pubs .v{font-size:16px;color:var(--mute);font-style:italic}
+.pubs .l{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:0 0 26px;position:relative}
+.tl .when{font-size:15px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.tl .what{border-left:2px solid var(--line);padding-left:22px;position:relative}
+.tl .what::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--dn)}
+.tl li.now .what::before{background:var(--up);border-color:var(--up)}
+.tl h3{font-size:18px;margin-bottom:4px}
+.tl figure{margin:4px 0 12px;border-radius:10px;overflow:hidden;aspect-ratio:16/7;background:var(--line)}
+.tl figure img{width:100%;height:100%;object-fit:cover;display:block}
+.tl figure.apc img{object-position:center 40%}
+.tl .org{color:var(--mute);font-size:16px;margin-bottom:6px}
+.tl p{font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:16px}
+.card .lang{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15px;background:var(--bg)}
+.skill{margin-bottom:22px}
+.skill h3{font-size:16px;margin-bottom:10px;color:var(--mute);font-weight:600}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.cl li span{color:var(--mute)}
+.cl a{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.themes{grid-template-columns:minmax(0,1fr)}.theme{display:grid;grid-template-columns:160px minmax(0,1fr);gap:0 20px}.theme svg{grid-row:span 3;height:120px;margin:0}}
+@media(max-width:760px){.head,.sec,.contact{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.lede{font-size:18px}.theme{display:flex}.theme svg{height:100px;margin-bottom:14px}.tl li{grid-template-columns:minmax(0,1fr)}.tl .when{padding-left:24px}.pubs li{grid-template-columns:minmax(0,1fr)}nav .links{gap:0 16px}nav .links a{font-size:15px}.cl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Jeet Sharma</b>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#code">Code</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Jeet Sharma</h1>
+        <p class="lede">I'm a PhD student in theoretical condensed matter physics at NISER Bhubaneswar. I work with density functional theory: building better exchange functionals and using first-principles calculations to look for altermagnetism in real materials. I also work on quantum information dynamics in spin chains.</p>
+      </div>
+      <div class="meta">
+        <p><strong style="color:var(--ink)">PhD scholar</strong>, School of Physical Sciences</p>
+        <p>National Institute of Science Education and Research, Jatni, Odisha</p>
+        <p>An OCC of Homi Bhabha National Institute</p>
+        <p>Advisor: Dr. Prasanjit Samal</p>
+        <div class="btns">
+          <a class="btn p" href="https://scholar.google.com/citations?user=vWFXdIEAAAAJ&amp;hl=en">Google Scholar</a>
+          <a class="btn" href="https://github.com/jeet08sharma">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="lat" role="img" aria-label="Drawing of an altermagnetic lattice: octahedra tilted in two directions carry opposite spins, shown as red up arrows and blue down arrows."><svg id="latsvg"></svg></div>
+    <div class="cap">
+      <span>An altermagnet: opposite spins sit on sublattices linked by a rotation, not a translation, so the bands split by spin with no net moment.</span>
+      <span class="key"><span><i style="background:var(--up)"></i>spin up</span><span><i style="background:var(--dn)"></i>spin down</span></span>
+    </div>
+  </div>
+</header>
+
+<section class="band tint" id="research">
+  <div class="wrap">
+    <div class="sec">
+      <header>
+        <h2>Research</h2>
+        <p>Three threads, from the foundations of DFT to the symmetry of real magnets and the dynamics of quantum information.</p>
+      </header>
+      <div class="themes">
+        <article class="theme">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <line x1="20" y1="96" x2="228" y2="96" stroke="var(--line)" stroke-width="2"/>
+            <path d="M24 30 C60 32 80 70 120 78 S200 88 226 89" fill="none" stroke="var(--dn)" stroke-width="3"/>
+            <path d="M24 46 C64 48 88 60 120 70 S200 86 226 88" fill="none" stroke="var(--up)" stroke-width="3" stroke-dasharray="7 5"/>
+            <text x="28" y="20" font-size="14" fill="var(--mute)" font-family="Source Sans 3,sans-serif">v_x(r)</text>
+          </svg>
+          <h3>Meta-GGA exchange functionals</h3>
+          <p>Designing a physically motivated iso-orbital indicator for meta-GGA exchange, and testing semilocal exchange potentials of SCAN and r²SCAN on Hartree–Fock atomic densities for H, Si and Xe.</p>
+          <span class="tag">J. Chem. Phys. 2026</span>
+        </article>
+        <article class="theme">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <line x1="20" y1="56" x2="228" y2="56" stroke="var(--line)" stroke-width="2"/>
+            <path d="M20 96 Q70 18 120 50 T228 20" fill="none" stroke="var(--up)" stroke-width="3"/>
+            <path d="M20 20 Q70 98 120 62 T228 96" fill="none" stroke="var(--dn)" stroke-width="3"/>
+            <text x="198" y="74" font-size="14" fill="var(--mute)" font-family="Source Sans 3,sans-serif">E_F</text>
+          </svg>
+          <h3>Altermagnetism in BiMnO₃</h3>
+          <p>Using DFT+U with spin-group and magnetic-space-group analysis to ask whether the hidden antiferromagnetic phases of BiMnO₃, in the C2/c and high-pressure Pnma structures, are altermagnetic, and how their symmetry shapes the anomalous Hall conductivity.</p>
+          <span class="tag">Poster, SCRM 2026</span>
+        </article>
+        <article class="theme">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <g id="chain"></g>
+          </svg>
+          <h3>Quantum information dynamics</h3>
+          <p>How information spreads and scrambles in nonintegrable spin chains: Krylov complexity in an ergodically constrained transverse-field Ising model, and controlling scrambling through inhomogeneity.</p>
+          <span class="tag">Phys. Rev. B 2026</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <div class="sec">
+      <header>
+        <h2>Publications</h2>
+        <p>Full and current list on <a href="https://scholar.google.com/citations?user=vWFXdIEAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+      </header>
+      <ol class="pubs">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <span class="t">Physically motivated iso-orbital indicator for meta-GGA exchange functionals</span>
+            <div class="a"><b>J. Sharma</b>, A. Bhattacharjee, B. Patra, P. Samal</div>
+            <div class="v">The Journal of Chemical Physics 165 (16)</div>
+            <div class="l"><a href="https://arxiv.org/abs/2607.17736">arXiv:2607.17736</a><a href="https://github.com/jeet08sharma/exchange-potential">Code and data</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <span class="t">Krylov complexity in the ergodically constrained nonintegrable transverse-field Ising model</span>
+            <div class="a">G. R. Malik, <b>J. Sharma</b>, R. K. Shukla, S. Aravinda, S. K. Mishra</div>
+            <div class="v">Physical Review B 113 (18), 184207</div>
+          </div>
+        </li>
+      </ol>
+      <div></div>
+      <div>
+        <h3 style="margin:28px 0 12px">Conference presentations</h3>
+        <ol class="pubs">
+          <li>
+            <span class="yr">2026</span>
+            <div>
+              <span class="t">Symmetry dependent anomalous Hall conductivity in altermagnetic phases of BiMnO₃</span>
+              <div class="a"><b>J. Sharma</b>, P. Samal</div>
+              <div class="v">SCRM 2026: Strongly Correlated Real Materials, S. N. Bose National Centre for Basic Sciences, Kolkata</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="experience">
+  <div class="wrap">
+    <div class="sec">
+      <header>
+        <h2>Experience and education</h2>
+        <p>National exams: IIT JAM Physics (2022) and JEST Physics (2024).</p>
+      </header>
+      <ol class="tl">
+        <li class="now">
+          <span class="when">2024 – present</span>
+          <div class="what">
+            <figure><img src="niser.jpg" alt="NISER Bhubaneswar campus with the auditorium and academic buildings" loading="lazy"></figure>
+            <h3>PhD, Physics</h3>
+            <div class="org">NISER Bhubaneswar · advisor Dr. Prasanjit Samal</div>
+            <p>Density functional theory: meta-GGA exchange functionals, and first-principles and symmetry analysis of altermagnetic oxides.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2022 – 2024</span>
+          <div class="what">
+            <figure><img src="iitbhu.jpg" alt="Main building of IIT (BHU) Varanasi at sunset" loading="lazy"></figure>
+            <h3>MSc, Physics · CGPA 8.79/10</h3>
+            <div class="org">Indian Institute of Technology (BHU), Varanasi</div>
+            <p>Thesis, <em>Quantum Information Scrambling in Spin Systems</em>, with Dr. Sunil Kumar Mishra. Found that the delocalization of quantum information in an inhomogeneous transverse Ising chain changes non-monotonically with inhomogeneity: it rises, plateaus past a critical value, then falls. Tuning inhomogeneity can therefore control scrambling.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">May – Jun 2023</span>
+          <div class="what">
+            <h3>Summer research intern</h3>
+            <div class="org">Saha Institute of Nuclear Physics, Kolkata · Dr. Debasish Das</div>
+            <p>Understanding the Glauber model at high energy for nucleus–nucleus collisions, with Monte Carlo simulations of the collision geometry.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2019 – 2022</span>
+          <div class="what">
+            <figure class="apc"><img src="apc.jpg" alt="Entrance gate of Acharya Prafulla Chandra College, New Barrackpore" loading="lazy"></figure>
+            <h3>BSc, Physics · GPA 9.44/10</h3>
+            <div class="org">Acharya Prafulla Chandra College, New Barrackpore</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="code">
+  <div class="wrap">
+    <div class="sec">
+      <header>
+        <h2>Code and skills</h2>
+        <p>Scripts and data from my projects on <a href="https://github.com/jeet08sharma">GitHub</a>.</p>
+      </header>
+      <div>
+        <div class="cols">
+          <div class="card">
+            <h3><a href="https://github.com/jeet08sharma/exchange-potential">exchange-potential</a></h3>
+            <p>Computes and plots the semilocal exchange potential of SCAN, r²SCAN, r²SCAN@LKT and r²SCAN@PGS on Hartree–Fock (Koga) densities for H, Si and Xe, using Lagrange radial derivatives on the non-uniform grid.</p>
+            <span class="lang">Python · NumPy · Matplotlib</span>
+          </div>
+          <div class="card">
+            <h3><a href="https://github.com/jeet08sharma/Glauber_model">Glauber_model</a></h3>
+            <p>Monte Carlo Glauber model of high-energy nucleus–nucleus collisions, from my summer internship at SINP.</p>
+            <span class="lang">Python</span>
+          </div>
+        </div>
+        <div style="margin-top:32px">
+          <div class="skill"><h3>Electronic structure</h3>
+            <ul class="chips"><li>DFT and DFT+U</li><li>VASP</li><li>Meta-GGA functionals</li><li>Spin groups</li><li>Magnetic space groups</li><li>Berry curvature and AHC</li></ul></div>
+          <div class="skill"><h3>Quantum many-body and information</h3>
+            <ul class="chips"><li>Spin chains</li><li>Scrambling and OTOCs</li><li>Krylov complexity</li><li>PennyLane</li><li>Quantum circuits</li></ul></div>
+          <div class="skill"><h3>Programming and tools</h3>
+            <ul class="chips"><li>Python</li><li>NumPy</li><li>Matplotlib</li><li>C++ (basics)</li><li>Linux</li><li>Git and Bash</li><li>LaTeX</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p style="margin-top:14px;max-width:560px">I'm happy to talk about DFT, altermagnets or quantum information, and about collaborations. Outside research, I volunteered with the Saahyog Club at IIT (BHU), helping run Gram Mela health and scholarship outreach in nearby villages.</p>
+    </div>
+    <ul class="cl">
+      <li><span>Email</span><a href="mailto:jeetsharma081999@gmail.com">jeetsharma081999@gmail.com</a></li>
+      <li><span>Scholar</span><a href="https://scholar.google.com/citations?user=vWFXdIEAAAAJ&amp;hl=en">Jeet Sharma</a></li>
+      <li><span>GitHub</span><a href="https://github.com/jeet08sharma">jeet08sharma</a></li>
+      <li><span>Address</span>School of Physical Sciences, NISER, Jatni, Odisha 752050, India</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Jeet Sharma</span><span>NISER Bhubaneswar</span></div></footer>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  // small spin chain for the third research card
+  const ch=document.getElementById('chain');
+  let c='';
+  for(let i=0;i<8;i++){
+    const x=24+i*27, up=i%3!==1, col=up?'var(--up)':'var(--dn)', ang=(i*23)%50-25;
+    c+=`<circle cx="${x}" cy="62" r="4" fill="var(--mute)"/>`;
+    c+=`<g transform="rotate(${up?ang:180+ang} ${x} 62)"><line x1="${x}" y1="74" x2="${x}" y2="40" stroke="${col}" stroke-width="3" stroke-linecap="round"/><path d="M${x-6} 46 L${x} 36 L${x+6} 46Z" fill="${col}"/></g>`;
+  }
+  c+=`<path d="M24 100 Q120 88 216 100" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  ch.innerHTML=c;
+
+  // hero lattice
+  const box=document.getElementById('lat'), s=document.getElementById('latsvg');
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight;
+    if(!W||!H)return;
+    const cell=W<520?54:Math.max(64,Math.min(86,W/16));
+    const cols=Math.ceil(W/cell)+1, rows=Math.ceil(H/cell)+1;
+    const ox=(W-(cols-1)*cell)/2, oy=(H-(rows-1)*cell)/2;
+    let g='';
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const x=ox+i*cell,y=oy+j*cell,a=(i+j)%2===0,col=a?'var(--up)':'var(--dn)';
+      const r=cell*0.42, tilt=a?14:-14;
+      g+=`<g transform="rotate(${tilt} ${x} ${y})"><path d="M${x} ${y-r} L${x+r*.78} ${y} L${x} ${y+r} L${x-r*.78} ${y}Z" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-opacity=".55" stroke-width="1.5"/><path d="M${x} ${y-r} L${x+r*.78} ${y} L${x} ${y+r}Z" fill="${col}" fill-opacity=".08"/></g>`;
+      const L=cell*.26,dir=a?-1:1;
+      g+=`<line x1="${x}" y1="${y-dir*L}" x2="${x}" y2="${y+dir*L*.55}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+      g+=`<path d="M${x-6} ${y+dir*L*.55-dir*1} L${x} ${y+dir*(L*.55+9)} L${x+6} ${y+dir*L*.55-dir*1}Z" fill="${col}"/>`;
+      g+=`<circle cx="${x}" cy="${y-dir*L}" r="2.6" fill="${col}"/>`;
+    }
+    // bonds
+    let b='';
+    for(let j=0;j<rows;j++)b+=`<line x1="0" y1="${oy+j*cell}" x2="${W}" y2="${oy+j*cell}" stroke="var(--line)" stroke-width="1"/>`;
+    for(let i=0;i<cols;i++)b+=`<line x1="${ox+i*cell}" y1="0" x2="${ox+i*cell}" y2="${H}" stroke="var(--line)" stroke-width="1"/>`;
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    s.innerHTML=b+g;
+  };
+  const latObs=new ResizeObserver(draw);
+  latObs.observe(box);
+  draw();
+}
+</script>
+</body>
+</html>
